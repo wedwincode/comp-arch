@@ -157,7 +157,7 @@ static BmpImage loadBmp(const std::string &path) {
         require(in.good(), "failed reading palette");
     }
 
-    in.seekg(static_cast<std::streamoff>(img.fh.bfOffBits), std::ios::beg);
+    in.seekg(img.fh.bfOffBits, std::ios::beg);
     require(in.good(), "failed seeking to pixel data");
 
     uint32_t stride = rowStrideBytes(width, img.ih.biBitCount);
@@ -482,9 +482,9 @@ static void cmdConvertTo8(const std::string &inPath, const std::string &outPath)
 static void printUsage() {
     std::cout
             << "usage:\n"
-            << "  bmp_tool info <input.bmp>\n"
-            << "  bmp_tool bin <input.bmp> <output.bmp> <threshold 0..255>\n"
-            << "  bmp_tool convertTo8 <input.bmp> <output.bmp>\n";
+            << "  info <input.bmp>\n"
+            << "  bin <input.bmp> <output.bmp> <threshold 0..255>\n"
+            << "  convertTo8 <input.bmp> <output.bmp>\n";
 }
 
 int main(int argc, char **argv) {
